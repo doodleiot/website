@@ -1,5 +1,4 @@
 import { NavLink, Outlet } from 'react-router-dom'
-import Doodles from './Doodles.jsx'
 
 export default function Layout() {
   return (
@@ -16,7 +15,6 @@ export default function Layout() {
           <NavLink to="/team">Team</NavLink>
         </nav>
       </header>
-      <Doodles />
       <Outlet />
     </div>
   )

@@ -291,77 +291,6 @@ input {
   line-height: 1.45;
 }
 
-.doodles {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  height: 100vh;
-  pointer-events: none;
-}
-
-.figure {
-  position: absolute;
-  width: 92px;
-  transform-origin: top left;
-}
-
-.figure svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.figure svg.flip {
-  transform: scaleX(-1);
-}
-
-.bubble {
-  position: absolute;
-  top: 2px;
-  background: var(--card);
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-  padding: 1px 9px 2px;
-  font-family: "Patrick Hand", cursive;
-  font-size: 20px;
-  line-height: 1.2;
-  white-space: nowrap;
-  color: var(--ink);
-}
-
-.bubble.right {
-  left: 74px;
-  top: -12px;
-}
-
-.bubble.left {
-  right: 58px;
-  top: 34px;
-}
-
-.bubble::before {
-  content: "";
-  position: absolute;
-  bottom: 5px;
-  width: 9px;
-  height: 9px;
-  background: var(--card);
-  transform: rotate(45deg);
-}
-
-.bubble.right::before {
-  left: -5px;
-  border-left: 2px solid var(--ink);
-  border-bottom: 2px solid var(--ink);
-}
-
-.bubble.left::before {
-  right: -5px;
-  border-right: 2px solid var(--ink);
-  border-bottom: 2px solid var(--ink);
-}
-
 .loader {
   position: fixed;
   inset: 0;
@@ -449,13 +378,6 @@ input {
   .links a {
     font-size: 1rem;
     padding: 8px 8px;
-  }
-
-  .figure:nth-child(1),
-  .figure:nth-child(3),
-  .figure:nth-child(5),
-  .figure:nth-child(7) {
-    display: none;
   }
 
   .cloud {
