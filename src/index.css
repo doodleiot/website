@@ -1,0 +1,480 @@
+@property --scroll {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+:root {
+  --paper: #f3eee4;
+  --ink: #171717;
+  --card: #fffdf8;
+  --nav: 108px;
+  --scroll: 0;
+  transition: --scroll 900ms cubic-bezier(0.65, 0, 0.35, 1);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, 0.55), transparent 42%),
+    radial-gradient(ellipse at 100% 100%, rgba(214, 196, 166, 0.35), transparent 46%);
+  font-family: Nunito, "Segoe UI", sans-serif;
+}
+
+button,
+a,
+input {
+  font: inherit;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.scene {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+.nav {
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px 0 22px;
+}
+
+.brand img {
+  display: block;
+  height: 78px;
+  width: auto;
+}
+
+.links {
+  display: flex;
+  gap: 8px;
+}
+
+.links a {
+  position: relative;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.15rem;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.links a.active::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 4px;
+  height: 3px;
+  border-radius: 99px;
+  background: var(--ink);
+  transform: rotate(-1.5deg);
+}
+
+.links a:hover {
+  background: rgba(23, 23, 23, 0.06);
+}
+
+.stage {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: calc(var(--nav) + 12px) 28px 64px;
+}
+
+.story {
+  position: relative;
+  z-index: 2;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.track {
+  position: relative;
+  z-index: 2;
+  will-change: transform;
+}
+
+.track.is-smooth {
+  transition: transform 900ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.panel {
+  position: relative;
+  z-index: 2;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: calc(var(--nav) + 12px) 28px 48px;
+}
+
+.scroll-clouds {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.drift {
+  position: absolute;
+  transform: translate3d(
+    calc(var(--from-x) * (1 - var(--scroll, 0)) + var(--to-x) * var(--scroll, 0)),
+    calc(var(--from-y) * (1 - var(--scroll, 0)) + var(--to-y) * var(--scroll, 0)),
+    0
+  );
+}
+
+.float-cloud {
+  --s: 18px;
+  --g: 2px;
+}
+
+.tile {
+  position: absolute;
+  left: calc(var(--c) * (var(--s) + var(--g)));
+  top: calc(var(--r) * (var(--s) + var(--g)));
+  width: var(--s);
+  height: var(--s);
+  border-radius: 2px;
+  background: linear-gradient(165deg, #ffffff 30%, #f3f3f3 100%);
+  box-shadow:
+    inset -1px -1px 0 rgba(0, 0, 0, 0.04),
+    1px 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.display {
+  margin: 0;
+  text-align: center;
+  font-family: "Bagel Fat One", "Arial Black", sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.35rem, 7.6vw, 7.2rem);
+  line-height: 0.88;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.display span {
+  display: block;
+  white-space: nowrap;
+  transform: rotate(var(--tilt, 0deg));
+}
+
+.display.about {
+  font-size: clamp(1.7rem, 5.5vw, 6rem);
+}
+
+.display.about em {
+  font-style: normal;
+  background: linear-gradient(100deg, #14c8f0 0%, #3b82f6 58%, #1d4ed8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.display.person {
+  max-width: none;
+  font-size: clamp(3rem, 8vw, 6.4rem);
+}
+
+.sheet {
+  width: min(860px, 100%);
+  text-align: center;
+}
+
+.kicker {
+  margin: 0 0 8px;
+  font-family: "Patrick Hand", cursive;
+  font-size: 2rem;
+  letter-spacing: 0.04em;
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.card {
+  width: min(280px, 86vw);
+  min-height: 188px;
+  display: grid;
+  place-items: center;
+  padding: 28px 22px;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--card);
+  border: 3px solid var(--ink);
+  border-radius: 26px 32px 24px 20px;
+  box-shadow: 7px 7px 0 var(--ink);
+  font-family: "Bagel Fat One", "Arial Black", sans-serif;
+  font-size: clamp(2.1rem, 4vw, 2.8rem);
+  line-height: 0.95;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.tilt-0 {
+  transform: rotate(-1.4deg);
+}
+
+.tilt-1 {
+  transform: rotate(1.3deg);
+}
+
+.card:hover,
+.card:focus-visible {
+  transform: rotate(0deg) translateY(-4px);
+  box-shadow: 9px 11px 0 var(--ink);
+}
+
+.copy {
+  max-width: 40rem;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 1.15rem;
+  text-decoration: none;
+  border-bottom: 3px solid var(--ink);
+}
+
+.back:hover {
+  transform: rotate(-1deg);
+}
+
+.copy p {
+  margin: 14px auto 0;
+  max-width: 34rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.doodles {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  height: 100vh;
+  pointer-events: none;
+}
+
+.figure {
+  position: absolute;
+  width: 92px;
+  transform-origin: top left;
+}
+
+.figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.figure svg.flip {
+  transform: scaleX(-1);
+}
+
+.bubble {
+  position: absolute;
+  top: 2px;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 1px 9px 2px;
+  font-family: "Patrick Hand", cursive;
+  font-size: 20px;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.bubble.right {
+  left: 74px;
+  top: -12px;
+}
+
+.bubble.left {
+  right: 58px;
+  top: 34px;
+}
+
+.bubble::before {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  width: 9px;
+  height: 9px;
+  background: var(--card);
+  transform: rotate(45deg);
+}
+
+.bubble.right::before {
+  left: -5px;
+  border-left: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+
+.bubble.left::before {
+  right: -5px;
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  transition: opacity 0.55s ease, visibility 0.55s ease;
+}
+
+.loader.leave {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.splash {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cloud {
+  --s: 52px;
+  --g: 3px;
+  position: relative;
+  width: calc(8 * var(--s) + 7 * var(--g));
+  height: calc(4 * var(--s) + 3 * var(--g));
+  filter: drop-shadow(8px 10px 0 rgba(150, 150, 150, 0.28));
+}
+
+.block {
+  position: absolute;
+  left: calc(var(--c) * (var(--s) + var(--g)));
+  top: calc(var(--r) * (var(--s) + var(--g)));
+  width: var(--s);
+  height: var(--s);
+  border-radius: 3px;
+  background: linear-gradient(165deg, #ffffff 30%, #f3f3f3 100%);
+  box-shadow:
+    inset -1px -1px 0 rgba(0, 0, 0, 0.04),
+    1px 1px 0 rgba(255, 255, 255, 0.7);
+  animation: pop 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.eye {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 34%;
+  height: 66%;
+  border-radius: 1px;
+  background: #111;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.25);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .nav {
+    padding: 0 14px;
+  }
+
+  .brand img {
+    height: 58px;
+  }
+
+  .links a {
+    font-size: 1rem;
+    padding: 8px 8px;
+  }
+
+  .figure:nth-child(1),
+  .figure:nth-child(3),
+  .figure:nth-child(5),
+  .figure:nth-child(7) {
+    display: none;
+  }
+
+  .cloud {
+    --s: 34px;
+    --g: 3px;
+  }
+
+  .card {
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block,
+  .card,
+  .loader,
+  .track,
+  :root {
+    animation: none;
+    transition: none;
+  }
+}
