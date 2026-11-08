@@ -1,23 +1,31 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { team } from '../data/team.js'
+import { Arrow } from '../components/Icons.jsx'
 
 export default function Team() {
+  useEffect(() => {
+    document.title = 'Team — Doodle IOT'
+  }, [])
+
   return (
-    <section id="team" className="panel">
+    <main className="stage">
       <div className="sheet">
-        <p className="kicker">Team</p>
+        <p className="eyebrow">
+          <span className="dot" />
+          Team
+        </p>
         <div className="cards">
-          {team.map((person, index) => (
-            <Link
-              key={person.slug}
-              to={`/team/${person.slug}`}
-              className={`card tilt-${index}`}
-            >
-              {person.name}
+          {team.map((person) => (
+            <Link key={person.slug} to={`/team/${person.slug}`} className="card">
+              <span>{person.name}</span>
+              <span className="round">
+                <Arrow />
+              </span>
             </Link>
           ))}
         </div>
       </div>
-    </section>
+    </main>
   )
 }

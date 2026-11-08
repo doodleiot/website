@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout.jsx'
 import Loader from './components/Loader.jsx'
-import Story from './pages/Story.jsx'
+import Home from './pages/Home.jsx'
+import About from './pages/About.jsx'
+import Team from './pages/Team.jsx'
 import Person from './pages/Person.jsx'
 
 export default function App() {
@@ -27,11 +29,9 @@ export default function App() {
       {boot !== 'done' && <Loader leaving={boot === 'leave'} />}
       <Routes>
         <Route element={<Layout />}>
-          <Route element={<Story />}>
-            <Route index element={null} />
-            <Route path="about" element={null} />
-            <Route path="team" element={null} />
-          </Route>
+          <Route index element={<Home />} />
+          <Route path="about" element={<About />} />
+          <Route path="team" element={<Team />} />
           <Route path="team/:slug" element={<Person />} />
         </Route>
       </Routes>

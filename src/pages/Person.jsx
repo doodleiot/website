@@ -32,7 +32,7 @@ export default function Person() {
           ← Team
         </Link>
         <h1 className="display person">
-          <span style={{ '--tilt': '-0.6deg' }}>{person.name}</span>
+          <span>{person.name}</span>
         </h1>
         {person.bio.map((line) => (
           <p key={line}>{line}</p>

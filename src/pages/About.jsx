@@ -1,13 +1,19 @@
+import { useEffect } from 'react'
+
 export default function About() {
+  useEffect(() => {
+    document.title = 'About — Doodle IOT'
+  }, [])
+
   return (
-    <section id="about" className="panel">
+    <main className="stage">
       <h1 className="display about">
-        <span style={{ '--tilt': '-0.8deg' }}>We build custom</span>
-        <span style={{ '--tilt': '0.5deg' }}>
+        <span>We build custom</span>
+        <span>
           <em>websites & apps</em> for
         </span>
-        <span style={{ '--tilt': '-0.3deg' }}>ambitious clients.</span>
+        <span>ambitious clients.</span>
       </h1>
-    </section>
+    </main>
   )
 }
