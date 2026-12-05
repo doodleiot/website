@@ -86,26 +86,6 @@ export default function Home() {
             </div>
           </div>
         </div>
-
-        <aside className="assistant" aria-label="Doodle AI assistant">
-          <header>
-            <img src="/logo-cloud.png" alt="" />
-            <strong>Doodle</strong>
-            <span className="online" />
-            <span className="muted">AI Assistant</span>
-          </header>
-          <p className="msg">Hi! I&apos;m Doodle, your AI assistant. How can I help you today?</p>
-          <div className="chips">
-            <Link to={{ pathname: '/', hash: '#services' }}>Build a website</Link>
-            <Link to={{ pathname: '/', hash: '#services' }}>Create a mobile app</Link>
-          </div>
-          <div className="chips last">
-            <Link to={{ pathname: '/', hash: '#services' }}>Tell me about your services</Link>
-            <Link to="/team" className="send" aria-label="Talk to the team">
-              <Arrow />
-            </Link>
-          </div>
-        </aside>
       </section>
 
       <section id="services" className="services">
