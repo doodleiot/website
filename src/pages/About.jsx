@@ -8,7 +8,7 @@ export default function About() {
   return (
     <main className="stage">
       <h1 className="display about">
-        <span>We build custom</span>
+        <span>We build custom AND TESTING</span>
         <span>
           <em>websites & apps</em> for
         </span>
